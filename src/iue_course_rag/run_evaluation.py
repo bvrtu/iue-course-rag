@@ -4,20 +4,14 @@ Runs evaluation on the RAG system using question sets
 """
 
 import argparse
-import sys
-import json
 import logging
 from pathlib import Path
 
-# Add project root to path
-project_root = Path(__file__).parent
-sys.path.insert(0, str(project_root))
-
-from embeddings.embedder import CourseEmbedder
-from vector_db.faiss_db import FAISSCourseDB
-from rag.rag_pipeline import RAGPipeline
-from evaluation.evaluator import RAGEvaluator
-from evaluation.question_generator import QuestionGenerator
+from .embeddings import CourseEmbedder
+from .vector_db import FAISSCourseDB
+from .rag import RAGPipeline
+from .evaluation import RAGEvaluator
+from .evaluation.question_generator import QuestionGenerator
 
 logging.basicConfig(
     level=logging.INFO,

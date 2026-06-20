@@ -7,11 +7,6 @@ import argparse
 import sys
 import re
 import logging
-from pathlib import Path
-
-# Add project root to path
-project_root = Path(__file__).parent
-sys.path.insert(0, str(project_root))
 
 # Course-code detection (used to apply hard filters in retrieval)
 
@@ -30,9 +25,9 @@ def extract_course_code(text: str):
     m = re.search(COURSE_CODE_REGEX, text.upper())
     return m.group(0).replace(" ", "") if m else None
 
-from embeddings.embedder import CourseEmbedder
-from vector_db.faiss_db import FAISSCourseDB
-from rag.rag_pipeline import RAGPipeline
+from .embeddings import CourseEmbedder
+from .vector_db import FAISSCourseDB
+from .rag import RAGPipeline
 
 logging.basicConfig(
     level=logging.INFO,

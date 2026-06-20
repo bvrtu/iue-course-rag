@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iue-course-rag"
+version = "1.0.0"
+description = "Bilingual RAG-based course intelligence for IUE engineering curricula"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Bartu Erdem" }]
+keywords = ["rag", "faiss", "ollama", "sentence-transformers", "education"]
+
+[project.scripts]
+iue-course-build = "iue_course_rag.pipeline:main"
+iue-course-query = "iue_course_rag.query:main"
+iue-course-evaluate = "iue_course_rag.run_evaluation:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

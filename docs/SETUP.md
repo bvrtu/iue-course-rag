@@ -5,7 +5,7 @@
 ### 1. Create Virtual Environment
 
 ```bash
-cd iue_course_rag_system
+cd iue-course-rag
 python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
@@ -14,6 +14,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 ```bash
 pip install -r requirements.txt
+pip install -e .
 ```
 
 **Note:** This may take a few minutes as it downloads:
@@ -29,13 +30,13 @@ After installation, pull a model:
 ollama pull llama3.2
 ```
 
-**Alternative:** If you don't want to install Ollama, the system will use HuggingFace Transformers (requires more memory).
+**Alternative:** Use the Hugging Face provider explicitly with `--llm-provider huggingface --model-name <model>` (requires more memory).
 
 ### 4. Run the Pipeline
 
 ```bash
 # Scrape, process, embed, and build vector database
-python main.py
+iue-course-build
 ```
 
 This will:
@@ -55,37 +56,37 @@ This will:
 
 ```bash
 # Interactive mode
-python query.py
+iue-course-query
 
 # Single query
-python query.py --query "What are the core courses in Software Engineering?"
+iue-course-query --query "What are the core courses in Software Engineering?"
 ```
 
 ### 6. Run Evaluation
 
 ```bash
 # Generate questions and evaluate
-python run_evaluation.py --generate-questions
+iue-course-evaluate --generate-questions
 ```
 
 ## Project Structure
 
 ```
-iue_course_rag_system/
-├── scraper/              # Web scraping (complete, tested)
-├── data_processing/      # Data cleaning and chunking
-├── embeddings/           # Sentence-BERT embeddings (free)
-├── vector_db/            # FAISS vector database (free)
-├── rag/                  # RAG pipeline (Ollama/HuggingFace - free)
-├── evaluation/           # Evaluation framework
+.
+├── src/iue_course_rag/
+│   ├── scraper/          # Web scraping
+│   ├── data_processing/  # Data cleaning and chunking
+│   ├── embeddings/       # Sentence-BERT embeddings
+│   ├── vector_db/        # FAISS vector database
+│   ├── rag/              # RAG pipeline
+│   └── evaluation/       # Evaluation framework
 ├── data/                 # Generated data (created after running)
 │   ├── raw/             # Scraped JSON
 │   ├── processed/       # Chunked JSON
 │   ├── embeddings/       # Embedded chunks (optional; can be regenerated)
 │   └── vector_db/        # FAISS index + metadata
-├── main.py              # Main pipeline script
-├── query.py             # Query interface
-└── run_evaluation.py    # Evaluation script
+├── pyproject.toml       # Package metadata and CLI commands
+└── requirements.txt
 ```
 
 ## Free Components
@@ -120,6 +121,6 @@ If you run out of memory:
 
 ## Next Steps
 
-1. Run the pipeline: `python main.py`
-2. Test queries: `python query.py`
-3. Run evaluation: `python run_evaluation.py --generate-questions`
+1. Run the pipeline: `iue-course-build`
+2. Test queries: `iue-course-query`
+3. Run evaluation: `iue-course-evaluate --generate-questions`

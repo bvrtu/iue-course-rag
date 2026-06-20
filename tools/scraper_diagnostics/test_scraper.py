@@ -3,11 +3,9 @@ Test script for the IUE Course Scraper
 Tests scraping functionality on a single department or course
 """
 
-import sys
 import os
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from scraper import IUECourseScraper
+from iue_course_rag.scraper import IUECourseScraper
 from urllib.parse import urljoin
 import json
 import re

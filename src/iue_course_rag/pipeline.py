@@ -9,21 +9,16 @@ Complete RAG-based course intelligence system pipeline
 """
 
 import argparse
-import sys
 import json
 import logging
 from pathlib import Path
-from typing import Dict, List
+from typing import List
 
-# Add project root to path
-project_root = Path(__file__).parent
-sys.path.insert(0, str(project_root))
-
-from scraper.scraper import IUECourseScraper
-from data_processing.processor import CourseDataProcessor
-from embeddings.embedder import CourseEmbedder
-from vector_db.faiss_db import FAISSCourseDB
-from rag.rag_pipeline import RAGPipeline
+from .scraper import IUECourseScraper
+from .data_processing import CourseDataProcessor
+from .embeddings import CourseEmbedder
+from .vector_db import FAISSCourseDB
+from .rag import RAGPipeline
 
 logging.basicConfig(
     level=logging.INFO,
@@ -187,7 +182,8 @@ def run_full_pipeline(
     return rag_pipeline, vector_db, embedder
 
 
-if __name__ == "__main__":
+def main():
+    """CLI entry point for building the complete data and retrieval pipeline."""
     parser = argparse.ArgumentParser(description='Run complete RAG pipeline')
     parser.add_argument('--departments', nargs='+', default=['all'],
                        help='Departments to process (default: all)')
@@ -221,3 +217,7 @@ if __name__ == "__main__":
         skip_embedding=args.skip_embedding,
         skip_vector_db=args.skip_vector_db
     )
+
+
+if __name__ == "__main__":
+    main()

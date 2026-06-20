@@ -2,8 +2,7 @@
 """
 Test script to check SFL course detail page for nested courses
 """
-import sys
-from scraper import IUECourseScraper
+from iue_course_rag.scraper import IUECourseScraper
 from bs4 import BeautifulSoup
 import re
 

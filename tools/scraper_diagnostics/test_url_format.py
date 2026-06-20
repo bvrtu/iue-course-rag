@@ -2,8 +2,7 @@
 """
 Test different URL formats to see which one returns correct content
 """
-import sys
-from scraper import IUECourseScraper
+from iue_course_rag.scraper import IUECourseScraper
 from bs4 import BeautifulSoup
 import re
 

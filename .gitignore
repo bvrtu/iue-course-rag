@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+.venv/
 venv/
 env/
 ENV/
@@ -15,15 +16,13 @@ ENV/
 # data/embeddings/
 # data/vector_db/
 
-# JSON dosyalarını ignore et, ama data/ klasöründekileri ekle
+# Keep generated JSON outside the tracked data snapshot out of version control.
 *.json
 !data/**/*.json
 
-# PKL dosyalarını ignore et, ama data/ klasöründekileri ekle
 *.pkl
 !data/**/*.pkl
 
-# Index dosyalarını ignore et, ama data/ klasöründekileri ekle
 *.index
 !data/**/*.index
 
@@ -39,6 +38,14 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Build and test artifacts
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
 
 # Models (downloaded automatically)
 models/
